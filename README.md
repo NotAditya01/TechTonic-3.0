@@ -159,3 +159,27 @@
     </td>
   </tr>
 </table>
+
+<!-- Contributor Card -->
+<table>
+  <tr>
+    <td align="center" width="150">
+      <a href="https://github.com/NotAditya01">
+        <img src="https://github.com/NotAditya01.png?size=160" width="105" height="105" alt="Aditya" />
+      </a>
+      <br />
+      <a href="https://github.com/NotAditya01">
+        <img src="https://img.shields.io/badge/@NotAditya01-0d1117?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+      </a>
+    </td>
+    <td width="600">
+      <h3><a href="https://github.com/NotAditya01">Aditya</a></h3>
+      <img src="https://img.shields.io/badge/Contributor-238636?style=flat-square" alt="Contributor" />
+      <img src="https://img.shields.io/badge/OpenCode-'26-1f6feb?style=flat-square" alt="OpenCode" />
+      <br /><br />
+      <b>Stack:</b> <code>HTML</code> <code>CSS</code> <code>TypeScript</code> <code>Python</code>
+      <br />
+      <b>One-liner:</b> <i>"First-year CS & cybersecurity student building web tools and breaking things on testnets."</i>
+    </td>
+  </tr>
+</table>
