@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Profile Card</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>GitHub Profile Card</h1>
+
+    <form id="search-form" novalidate>
+      <label for="username">GitHub username</label>
+      <div class="row">
+        <input id="username" type="text" placeholder="octocat" autocomplete="off" spellcheck="false">
+        <button id="search-button" type="submit">Search</button>
+      </div>
+    </form>
+
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <article id="card" hidden>
+      <img id="avatar" alt="" width="112" height="112">
+      <h2 id="name"></h2>
+      <p id="bio"></p>
+      <dl>
+        <div><dt>Public repos</dt><dd id="repos"></dd></div>
+        <div><dt>Followers</dt><dd id="followers"></dd></div>
+      </dl>
+      <a id="profile-link" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+    </article>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
