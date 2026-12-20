@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Profile Card</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <div class="intro-row">
+        <p class="eyebrow">async-fetch / github api</p>
+        <button id="theme-btn" class="theme-btn" type="button" aria-label="Switch to dark theme">Dark mode</button>
+      </div>
+      <h1>GitHub Profile Card</h1>
+      <p class="subtitle">Type any username to pull their public profile straight from GitHub.</p>
+    </header>
+
+    <form id="search-form" class="search-form" novalidate>
+      <label class="sr-only" for="username-input">GitHub username</label>
+      <div class="input-wrap">
+        <span class="at-sign" aria-hidden="true">@</span>
+        <input
+          id="username-input"
+          name="username"
+          type="text"
+          placeholder="octocat"
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+        >
+      </div>
+      <button id="search-btn" type="submit">Lookup</button>
+    </form>
+
+    <div class="quick-picks" aria-label="Example usernames">
+      <span>Try:</span>
+      <button type="button" class="chip" data-user="NotAditya01">NotAditya01</button>
+      <button type="button" class="chip" data-user="torvalds">torvalds</button>
+      <button type="button" class="chip" data-user="octocat">octocat</button>
+    </div>
+
+    <section class="result-area" aria-live="polite" aria-atomic="true">
+      <div id="skeleton-card" class="card skeleton" hidden aria-label="Loading profile">
+        <div class="sk-banner"></div>
+        <div class="sk-body">
+          <div class="sk-avatar"></div>
+          <div class="sk-line sk-title"></div>
+          <div class="sk-line sk-handle"></div>
+          <div class="sk-line sk-bio"></div>
+          <div class="sk-stats">
+            <div class="sk-box"></div>
+            <div class="sk-box"></div>
+            <div class="sk-box"></div>
+          </div>
+          <div class="sk-btn"></div>
+        </div>
+      </div>
+
+      <div id="error-box" class="error-box" role="alert" hidden>
+        <p id="error-title" class="error-title"></p>
+        <p id="error-detail" class="error-detail"></p>
+        <button id="retry-btn" class="retry-btn" type="button" hidden>Try again</button>
+      </div>
+
+      <article id="profile-card" class="card" hidden>
+        <div class="card-banner"></div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="avatar-frame">
+              <img id="avatar" class="avatar" src="" alt="" width="84" height="84">
+              <span id="avatar-fallback" class="avatar-fallback" hidden></span>
+            </div>
+            <span id="joined-date" class="joined-pill"></span>
+          </div>
+
+          <h2 id="display-name" class="display-name"></h2>
+          <p id="login-handle" class="login-handle"></p>
+          <p id="bio" class="bio"></p>
+
+          <ul id="meta-list" class="meta-list" hidden></ul>
+
+          <dl class="stats-grid">
+            <div class="stat">
+              <dt>Public repos</dt>
+              <dd id="stat-repos">0</dd>
+            </div>
+            <div class="stat">
+              <dt>Followers</dt>
+              <dd id="stat-followers">0</dd>
+            </div>
+            <div class="stat">
+              <dt>Following</dt>
+              <dd id="stat-following">0</dd>
+            </div>
+          </dl>
+
+          <div class="card-actions">
+            <a id="profile-link" class="btn-primary" href="https://github.com" target="_blank" rel="noopener noreferrer">
+              View on GitHub
+            </a>
+            <button id="copy-btn" class="btn-secondary" type="button">Copy link</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
