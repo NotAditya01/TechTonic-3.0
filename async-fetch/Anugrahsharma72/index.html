@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Profile Card Generator — Anugrahsharma72</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>GitHub Profile Card</h1>
+      <p class="subtitle">Search any public GitHub username to fetch live profile data.</p>
+    </header>
+
+    <form id="searchForm" class="search-form" autocomplete="off" novalidate>
+      <label class="sr-only" for="usernameInput">GitHub username</label>
+      <input
+        id="usernameInput"
+        name="username"
+        type="text"
+        class="search-input"
+        placeholder="e.g. Anugrahsharma72"
+        spellcheck="false"
+        autocapitalize="off"
+        autocomplete="off"
+      />
+      <button id="searchBtn" type="submit" class="search-btn">Search</button>
+    </form>
+
+    <!-- Loading Indicator -->
+    <section id="loadingState" class="state-box hidden" aria-live="polite" aria-busy="true">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Fetching profile from GitHub API...</p>
+    </section>
+
+    <!-- Error State -->
+    <section id="errorState" class="state-box error-box hidden" role="alert" aria-live="assertive">
+      <p id="errorTitle" class="error-title">Something went wrong</p>
+      <p id="errorMessage" class="error-message"></p>
+    </section>
+
+    <!-- Profile Card -->
+    <article id="profileCard" class="card hidden" aria-live="polite">
+      <div class="card-top">
+        <img id="avatarImg" class="avatar" alt="" />
+        <div class="identity">
+          <h2 id="displayName" class="name"></h2>
+          <p id="userLogin" class="login"></p>
+        </div>
+      </div>
+
+      <p id="userBio" class="bio"></p>
+
+      <div class="stats">
+        <div class="stat">
+          <span id="reposCount" class="stat-value">0</span>
+          <span class="stat-label">Public Repos</span>
+        </div>
+        <div class="stat">
+          <span id="followersCount" class="stat-value">0</span>
+          <span class="stat-label">Followers</span>
+        </div>
+      </div>
+
+      <a
+        id="profileLink"
+        class="profile-link"
+        href="https://github.com"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View GitHub Profile ↗
+      </a>
+    </article>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
