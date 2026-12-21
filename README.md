@@ -767,4 +767,26 @@
       <b>One-liner:</b> <i>"Competitive programmer by logic, developer by passion."</i>
     </td>
   </tr>
+    <tr>
+    <td align="center">
+      <a href="https://github.com/navyakala046-byte">
+        <img src="https://github.com/navyakala046-byte.png?size=160"
+             width="100"
+             alt="nvylogic" />
+      </a>
+      <br>
+      <b>nvylogic</b>
+      <br>
+      <a href="https://github.com/navyakala046-byte">@navyakala046-byte</a>
+      <br>
+      <b>OpenCode '26 Contributor</b>
+      <br>
+      <b>Stack:</b> C, C++, Git, GitHub
+      <br>
+      <b>One-liner:</b>
+      <i>"Learning, building, and exploring open source — one contribution at a time."</i>
+    </td>
+  </tr>
 </table>
+
+
