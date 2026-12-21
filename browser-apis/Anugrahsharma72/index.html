@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text-to-Speech Playground — Anugrahsharma72</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="studio">
+    <header class="header">
+      <h1>Text-to-Speech Playground</h1>
+      <p class="subtitle">Type any text, pick a system voice, and tune rate, pitch, and volume.</p>
+    </header>
+
+    <section class="panel" aria-label="Speech controls">
+      <div class="field">
+        <div class="label-row">
+          <label for="textInput">Text to speak</label>
+          <span id="charCount" class="hint">0 chars</span>
+        </div>
+        <textarea
+          id="textInput"
+          rows="5"
+          placeholder="Type something for your browser to read aloud..."
+        >Hello! Welcome to the Text-to-Speech Playground.</textarea>
+      </div>
+
+      <div class="field">
+        <label for="voiceSelect">Voice</label>
+        <select id="voiceSelect">
+          <option value="">Loading voices...</option>
+        </select>
+      </div>
+
+      <div class="sliders">
+        <div class="slider-group">
+          <div class="label-row">
+            <label for="rateSlider">Rate</label>
+            <output id="rateValue" for="rateSlider">1.0x</output>
+          </div>
+          <input id="rateSlider" type="range" min="0.5" max="2" step="0.1" value="1" />
+        </div>
+
+        <div class="slider-group">
+          <div class="label-row">
+            <label for="pitchSlider">Pitch</label>
+            <output id="pitchValue" for="pitchSlider">1.0</output>
+          </div>
+          <input id="pitchSlider" type="range" min="0" max="2" step="0.1" value="1" />
+        </div>
+
+        <div class="slider-group">
+          <div class="label-row">
+            <label for="volumeSlider">Volume</label>
+            <output id="volumeValue" for="volumeSlider">100%</output>
+          </div>
+          <input id="volumeSlider" type="range" min="0" max="1" step="0.1" value="1" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="speakBtn" type="button" class="btn btn-primary">Speak</button>
+        <button id="pauseBtn" type="button" class="btn" disabled>Pause</button>
+        <button id="stopBtn" type="button" class="btn" disabled>Stop</button>
+        <button id="resetBtn" type="button" class="btn btn-ghost">Reset</button>
+      </div>
+
+      <p id="statusText" class="status" role="status" aria-live="polite">Ready</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
