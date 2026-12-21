@@ -1,0 +1,74 @@
+body {
+    margin : 0;
+    height: 100vh;
+    background: #0b0b1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+:root {
+  --color: #7c5cff;
+  --duration: 3s;
+}
+
+.loader {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  animation: hue 12s ease-in-out infinite;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--color);
+  border-radius: 50%;
+  box-shadow: 0 0 20px var(--color), inset 0 0 20px var(--color);
+  animation: ripple var(--duration) cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+.ring:nth-child(2) {
+  animation-delay: calc(var(--duration) / 3);
+}
+
+.ring:nth-child(3) {
+  animation-delay: calc(var(--duration) * 2 / 3);
+}
+
+.core {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color);
+  box-shadow: 0 0 20px var(--color);
+  animation: breathe 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hue {
+  to { filter: hue-rotate(360deg); }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes breathe {
+  from { transform: scale(0.7); }
+  to   { transform: scale(1.3); }
+}
