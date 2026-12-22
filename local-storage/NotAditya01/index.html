@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Notes</title>
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("qn_theme");
+      if (savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <h1>Quick Notes</h1>
+        <p class="tagline">Saved in your browser, no login needed.</p>
+      </div>
+      <button id="theme-btn" class="theme-btn" type="button" aria-label="Toggle theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <span id="theme-text">Dark</span>
+      </button>
+    </header>
+
+    <section class="composer" id="composer" data-color="yellow">
+      <form id="note-form" novalidate>
+        <textarea
+          id="note-input"
+          rows="3"
+          maxlength="500"
+          placeholder="Write a note..."
+        ></textarea>
+
+        <div class="controls">
+          <div class="colors" id="color-picker">
+            <button type="button" class="dot active" data-color="yellow" title="Yellow" aria-label="Yellow"></button>
+            <button type="button" class="dot" data-color="green" title="Green" aria-label="Green"></button>
+            <button type="button" class="dot" data-color="blue" title="Blue" aria-label="Blue"></button>
+            <button type="button" class="dot" data-color="pink" title="Pink" aria-label="Pink"></button>
+            <button type="button" class="dot" data-color="gray" title="Gray" aria-label="Gray"></button>
+            <span class="color-name" id="color-name">Yellow</span>
+          </div>
+
+          <div class="right-actions">
+            <span class="hint">Ctrl+Enter</span>
+            <button type="submit" class="add-btn">Add note</button>
+          </div>
+        </div>
+
+        <p id="error-msg" class="error-msg" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="board">
+      <div class="board-head">
+        <h2>Notes</h2>
+        <span id="note-count" class="count">0 notes</span>
+      </div>
+
+      <div id="notes-grid" class="notes-grid"></div>
+      <p id="empty-msg" class="empty-msg">No notes yet. Write one above to get started.</p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
